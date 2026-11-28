@@ -39,20 +39,20 @@ while True:
     valorDesconto_Extra = 0.0
 
     #Verificação de Idade Para Descontos
-    #O enunciado ficou meio ambíguo. Dessa forma, a regra de 10% de desconto sobre o valor é utilizada apenas se a regra de idade (>= 65 anos) for aplicada.
+    #Correção do Aplicação de Descontos, agora o sistema aplica os descontos para a idade e caso após a utilização do desconto, aplica um novo desconto caso o valor ainda seja > 100
     if (idade >= 65):
         valorDesconto_Idade = valorCompra * (20/100)
         valorFinal = valorFinal - valorDesconto_Idade
         descontoCompra_Atual += valorDesconto_Idade
         
-        #Verificação de Valor Para Descontos Extras
-        if (valorFinal > 100):
-            valorDesconto_Extra = valorFinal * (10/100)
-            valorFinal = valorFinal - valorDesconto_Extra
-            descontoCompra_Atual += valorDesconto_Extra
+    #Verificação de Valor Para Descontos Extras
+    if (valorFinal > 100):
+        valorDesconto_Extra = valorFinal * (10/100)
+        valorFinal = valorFinal - valorDesconto_Extra
+        descontoCompra_Atual += valorDesconto_Extra
             
     print("==============================================")
-    print("O valor final da sua compra é: R$ ", valorFinal)
+    print(f"O valor final da sua compra é: R$ , {valorFinal:.2f}")
     print("==============================================")
 
     #Salvando as Compras
